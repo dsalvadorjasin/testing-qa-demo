@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Returns Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Support workspace</p>
+        <h1>Returns Desk</h1>
+        <p>Submit a return while the customer is on the call.</p>
+      </header>
+      <div class="workspace">
+        <section aria-labelledby="new-return">
+          <h2 id="new-return">New return</h2>
+          <p>Returns are accepted through day 30 after purchase.</p>
+          <form id="return-form">
+            <label for="order-id">Order ID</label>
+            <input id="order-id" name="orderId" placeholder="ORD-1001" required />
+            <label for="reason">Return reason</label>
+            <textarea id="reason" name="reason" rows="3" required></textarea>
+            <button type="submit">Submit return</button>
+          </form>
+          <p id="result" role="status" aria-atomic="true"></p>
+        </section>
+        <section aria-labelledby="demo-orders">
+          <h2 id="demo-orders">Sample orders</h2>
+          <p id="demo-date"></p>
+          <table>
+            <thead><tr><th scope="col">Order ID</th><th scope="col">Purchased (UTC)</th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
