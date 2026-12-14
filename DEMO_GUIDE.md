@@ -8,6 +8,7 @@ Use one Returns Desk story to go from acceptance criteria to a reviewed test PR.
 - Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Use the same repo in Ask Devin and the Agent session and branch from `main`.
 - Make sure Devin can read your story and create/link issues through the built-in Jira integration. Use a Jira project where you are allowed to create demo cases.
 - Check the [local setup](README.md#run-locally). The app uses synthetic orders and an in-memory store.
+- The [Devin environment blueprint](.devin/blueprint.yaml) prepares Node.js and Playwright Chromium for a Linux snapshot.
 
 ### Reference PRs
 
