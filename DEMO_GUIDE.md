@@ -15,9 +15,9 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 | Result | Reference PR |
 | --- | --- |
-| Story API and Playwright tests, run evidence, and defect report | TBD |
-| Node and Playwright environment blueprint | TBD |
-| QA rules and skills | TBD |
+| Story API and Playwright tests, run evidence, and defect report | [DD-7: API and Playwright tests for 30-day returns (catches day-30 defect)](https://github.com/dsalvadorjasin/testing-qa-demo/pull/3) |
+| Node and Playwright environment blueprint | [Add Devin blueprint for Node + Playwright pre-warmed VM](https://github.com/dsalvadorjasin/testing-qa-demo/pull/1) |
+| QA rules and skills | [Add AGENTS.md and Devin QA rules and skills](https://github.com/dsalvadorjasin/testing-qa-demo/pull/2) |
 
 ## 1:30 — Prompt 1: Plan the tests and find edge cases
 
