@@ -31,13 +31,13 @@ Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra
 
 **Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation. Edit or approve the cases before creating issues or writing tests. Launch a Devin Agent session directly from the approved plan. If starting a session directly instead, use Prompt 1 there and stop for approval before moving on.
 
-## 4:30 — Prompt 2: Capture approved cases in Jira
+## 4:30 — Prompt 2: Capture approved cases in Jira and export a CSV
 
 ```text
-Use Devin's built-in Jira integration to create one issue per approved case using our template. Link each issue to DD-7 and send me the issue keys.
+Create one Jira issue per approved case with Devin's built-in Jira integration and link it to DD-7. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (DD-7).
 ```
 
-Check the links on the story and confirm that each case preserves its steps, expected result, priority, and acceptance-criterion mapping. Use Jira only.
+Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: the demo stops at the file export. If you import it later, map the columns to your edition's import template.
 
 ## 6:30 — Prompt 3: Automate the approved cases
 
