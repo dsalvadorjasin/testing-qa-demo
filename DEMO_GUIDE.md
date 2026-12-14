@@ -4,7 +4,7 @@ Use one Returns Desk story to go from acceptance criteria to a reviewed test PR.
 
 ## 0:00 — Start with the story and repo
 
-- Open [DD-XXX](https://cog-gtm.atlassian.net/browse/DD-XXX), the Returns Desk story. If you cannot access this Jira site, copy the story and acceptance criteria into a project connected to your own Devin organization and use that key throughout.
+- Open [DD-7](https://cog-gtm.atlassian.net/browse/DD-7), the Returns Desk story. If you cannot access this Jira site, copy the story and acceptance criteria into a project connected to your own Devin organization and use that key throughout.
 - Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Use the same repo in Ask Devin and the Agent session and branch from `main`.
 - Make sure Devin can read your story and create/link issues through the built-in Jira integration. Use a Jira project where you are allowed to create demo cases.
 - Check the [local setup](README.md#run-locally). The app uses synthetic orders and an in-memory store.
@@ -24,7 +24,7 @@ Review these after writing your own plan if you want to avoid spoilers.
 Open [Ask Devin](https://docs.devin.ai/work-with-devin/ask-devin) on the indexed repo. Ask Devin can inspect code and help you plan; use the Agent session when you need work executed. If your Ask Devin session cannot read Jira, paste the acceptance criteria alongside the prompt.
 
 ```text
-Read DD-XXX and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses?
+Read DD-7 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses?
 ```
 
 Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra case should identify the code that prompted it and why it matters. Mark which cases to automate, starting with stable and high-risk behavior.
@@ -34,7 +34,7 @@ Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra
 ## 4:30 — Prompt 2: Capture approved cases in Jira
 
 ```text
-Create one Jira issue per approved case using our template. Link each issue to DD-XXX and send me the issue keys.
+Use Devin's built-in Jira integration to create one issue per approved case using our template. Link each issue to DD-7 and send me the issue keys.
 ```
 
 Check the links on the story and confirm that each case preserves its steps, expected result, priority, and acceptance-criterion mapping. Use Jira only.
@@ -61,6 +61,6 @@ Open the PR in Devin Review. Check that the tests assert the agreed behavior and
 
 ## 14:00 — Finale: Start the same workflow from Jira
 
-Use an automation connected to Jira in your organization. Set its trigger to a deliberate action on the story, such as adding a dedicated QA demo label. Have the automation read the story and repo, prepare the plan, and ask for approval before creating Jira cases or writing tests.
+Use Devin's built-in Jira integration to trigger an automation in your organization. Set its trigger to a deliberate action on the story, such as adding a dedicated QA demo label. Have the automation read the story and repo, prepare the plan, and ask for approval before creating linked cases through the same integration or writing tests.
 
 Trigger it on the same story and open the launched Devin session. After approving the plan, have the session reuse matching linked cases from the manual run rather than creating duplicates, automate the agreed cases, and report the suite results in a new PR. Close the loop by opening that PR in Devin Review. The trigger changes how the work starts, not who approves it or what counts as evidence.
