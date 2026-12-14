@@ -7,6 +7,8 @@
 - **Setup and data:** Use Node.js 24, `npm ci`, then `npm test`. The app uses the fixed demo time of 2026-06-30 at 15:00 UTC and the sample orders in `src/demo-data.ts`. Each API test starts a fresh server; Playwright starts its own server and uses a fresh browser context per test. Restarting the app clears its in-memory return list.
 - **Review:** The QA lead or engineer checks the expected results against DD-7 before approving the plan. Automate the highest-risk cases first: acceptance, the inclusive cutoff, and both rejection paths. Then cover the code-derived cases.
 
+**Prompt 2 export:** [DD-7 Zephyr/qTest import CSV](dd-7-zephyr-qtest-import.csv). The file has one row per case, with numbered actions and matching expected results. Use the target project's CSV importer to map the headers to its fields. `Story Key` carries the Jira reference; creating and linking Jira issues is a separate step. No direct Zephyr or qTest connection is used.
+
 ## Case: TC-01 — Accept a recent order and confirm the returned reference
 
 - **Acceptance criterion:** AC1, AC2
