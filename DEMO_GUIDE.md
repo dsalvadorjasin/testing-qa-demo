@@ -33,9 +33,8 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 | Result | Reference PR |
 | --- | --- |
-| Story API and Playwright tests, run evidence, and defect report | [AIE-1: API and Playwright tests for 30-day returns (catches day-30 defect)](https://github.com/dsalvadorjasin/testing-qa-demo/pull/3) |
-| Node and Playwright environment blueprint | [Add Devin blueprint for Node + Playwright pre-warmed VM](https://github.com/dsalvadorjasin/testing-qa-demo/pull/1) |
-| QA rules and skills | [Add AGENTS.md and Devin QA rules and skills](https://github.com/dsalvadorjasin/testing-qa-demo/pull/2) |
+| Story API and Playwright tests, run evidence, and defect report | [AIE-1: Add API and Playwright tests (TC-01–TC-11) and Zephyr/qTest CSV](https://github.com/dsalvadorjasin/testing-qa-demo/pull/6) |
+| QA rules, skills, and environment blueprint | [Codify Jira-story QA workflow as Devin rules, skills, and blueprint](https://github.com/dsalvadorjasin/testing-qa-demo/pull/8) |
 
 ## Prompt 1: Plan the tests and find edge cases
 
@@ -47,14 +46,14 @@ Read AIE-1 and the code it touches. Draft a test plan and cases in our template,
 
 Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra case should identify the code that prompted it and why it matters. Mark which cases to automate, starting with stable and high-risk behavior.
 
-**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation and ask for any changes. In the same Agent session, use Prompt 2 to approve the plan and request the Jira issues and CSV in one message. You can approve all 11 cases or a smaller subset; adjust the case IDs in Prompts 2 and 3 to match.
+**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation and ask for any changes. In the same Agent session, use Prompt 2 to approve the plan and request the Jira issues and CSV in one message. You can approve all proposed cases or a smaller subset (name the specific case IDs in Prompt 2 if you narrow the list).
 
 ## Prompt 2: Approve cases, create Jira issues, and export a CSV
 
 In the prompts below, replace `AIE` and `AIE-1` with your Jira project and story key.
 
 ```text
-Approved, let's go with TC-01 through TC-11 and leave the five open-question gaps out of scope for now. Create one Jira issue per approved case in AIE and link each to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1). Stop before writing any tests.
+Approved, let's go with all the proposed test cases and leave any open questions out of scope for now. Create one Jira issue per approved case in AIE and link each to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1). Stop before writing any tests.
 ```
 
 Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: this step stops at the file export, before any tests are written. If you import it later, map the columns to your edition's import template.
@@ -62,7 +61,7 @@ Check the linked Jira issues and their acceptance-criterion mapping. Open the CS
 ## Prompt 3: Automate the approved cases
 
 ```text
-Automate the approved cases (TC-01 through TC-11) as API and Playwright tests. Follow the fixtures and naming under test/ and keep the case IDs traceable. Do not fix the app code or open a PR yet.
+Automate all the approved cases as API and Playwright tests. Follow the fixtures and naming under test/ and keep the case IDs traceable. Do not fix the app code or open a PR yet.
 ```
 
 Use the API for response and stored-state checks, and Playwright for what the support agent sees. Keep synthetic inputs repeatable and leave the baseline tests intact.
