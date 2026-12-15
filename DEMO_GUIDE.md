@@ -4,7 +4,7 @@ Use one Returns Desk story to go from acceptance criteria to a reviewed test PR.
 
 ## Start with the story and repo
 
-- Create the story below in your own Jira project. [DD-7](https://cog-gtm.atlassian.net/browse/DD-7) is the presenter's example; you don't need access to it. Replace `DD-7` with your new story key wherever it appears in the prompts.
+- Create the story below in your own Jira project. [AIE-1](https://cog-gtm.atlassian.net/browse/AIE-1) in AI Enablement is the presenter's example; you don't need access to it. Replace `AIE-1` with your new story key wherever it appears in the prompts.
 - Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Select that repo in your Devin Agent session and branch from `main`.
 - Make sure Devin can read your story and create/link issues through the built-in Jira integration. Use a Jira project where you are allowed to create demo cases.
 - Check the [local setup](README.md#run-locally). The app uses synthetic orders and an in-memory store.
@@ -33,7 +33,7 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 | Result | Reference PR |
 | --- | --- |
-| Story API and Playwright tests, run evidence, and defect report | [DD-7: API and Playwright tests for 30-day returns (catches day-30 defect)](https://github.com/dsalvadorjasin/testing-qa-demo/pull/3) |
+| Story API and Playwright tests, run evidence, and defect report | [AIE-1: API and Playwright tests for 30-day returns (catches day-30 defect)](https://github.com/dsalvadorjasin/testing-qa-demo/pull/3) |
 | Node and Playwright environment blueprint | [Add Devin blueprint for Node + Playwright pre-warmed VM](https://github.com/dsalvadorjasin/testing-qa-demo/pull/1) |
 | QA rules and skills | [Add AGENTS.md and Devin QA rules and skills](https://github.com/dsalvadorjasin/testing-qa-demo/pull/2) |
 
@@ -42,7 +42,7 @@ Review these after writing your own plan if you want to avoid spoilers.
 Start a Devin Agent session on the indexed repo. The session reads the story through Devin's built-in Jira integration and inspects the code.
 
 ```text
-Read DD-7 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses? Stop for my approval before creating issues or writing tests.
+Read AIE-1 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses? Stop for my approval before creating issues or writing tests.
 ```
 
 Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra case should identify the code that prompted it and why it matters. Mark which cases to automate, starting with stable and high-risk behavior.
@@ -52,7 +52,7 @@ Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra
 ## Prompt 2: Capture approved cases in Jira and export a CSV
 
 ```text
-Create one Jira issue per approved case with Devin's built-in Jira integration and link it to DD-7. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (DD-7).
+Create one Jira issue per approved case with Devin's built-in Jira integration and link it to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1).
 ```
 
 Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: the demo stops at the file export. If you import it later, map the columns to your edition's import template.
