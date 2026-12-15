@@ -1,10 +1,10 @@
 ---
 trigger: always_on
-description: Apply when running story tests or preparing the Returns Desk test PR.
+description: Require traceable tests, linked Jira Bugs, and QA evidence.
 ---
 
-# Show what the tests proved
+# Trace tests and attach evidence
 
-- Run `npm test` from the repo root. Save the full output and report the command, suite counts, failures, and expected versus actual results in the PR. Say what could not be run; a green starter suite is not proof of story coverage.
-- For a suspected product defect, run the same unchanged regression against the baseline and then with a temporary local fix. Capture both outputs and link the evidence to its Jira case and acceptance criterion. Restore the baseline behavior before opening the test PR and disclose the expected failure; do not skip or weaken the regression.
-- Take the PR through Devin Review and human sign-off. Devin does not approve its own work.
+- Include both the approved case ID and its Jira test-case key in each automated test.
+- File a Jira Bug for each confirmed product defect and link it to the story and affected test cases.
+- Attach the full suite output and the screenshots and recording from an interactive browser E2E pass to both the PR and each Jira Bug.

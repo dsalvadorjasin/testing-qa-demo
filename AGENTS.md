@@ -1,17 +1,12 @@
-# Returns Desk
+# QA workflow
 
-- Read the [demo guide](DEMO_GUIDE.md) and the Jira story before proposing coverage. The story defines expected behavior; use the code to find gaps, not to redefine the acceptance criteria.
-- Use Node.js 24 and the repo's synthetic orders and fixed demo date. The app runs locally without credentials or an external database. Restarting it clears submitted returns.
-- Keep starter tests intact and preserve the planted defect on `main`. The demo’s test PR should show the regression, not ship a product fix.
+1. [Plan and trace test cases](.devin/skills/plan-qa-cases/SKILL.md) from the Jira story and codebase.
+2. Get [human approval](.devin/rules/qa-plan-approval.md) before creating Jira issues or writing tests.
+3. [Create linked Jira test cases and export the approved cases to CSV](.devin/skills/link-jira-test-cases/SKILL.md).
+4. [Automate approved cases](.devin/skills/automate-qa-cases/SKILL.md) as API and Playwright tests.
+5. Run the full suite and an interactive browser E2E pass, then [report defects and attach evidence](.devin/rules/qa-test-evidence.md).
 
 ## QA rules
 
 - [Plan approval](.devin/rules/qa-plan-approval.md)
-- [Jira test cases](.devin/rules/qa-jira.md)
-- [Test evidence](.devin/rules/qa-test-evidence.md)
-
-## Devin skills
-
-- [Plan and trace test cases](.devin/skills/plan-qa-cases/SKILL.md)
-- [Create or reuse linked Jira cases](.devin/skills/link-jira-test-cases/SKILL.md)
-- [Automate API and Playwright cases](.devin/skills/automate-qa-cases/SKILL.md)
+- [Traceability, defects, and evidence](.devin/rules/qa-test-evidence.md)
