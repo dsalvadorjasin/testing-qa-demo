@@ -3,24 +3,24 @@ TC-01 — Accept a recent order and confirm the returned reference,Known order O
 2. Call GET /api/returns.
 3. Submit the same order and reason through the form in the browser suite.","1. HTTP 201 with a return reference, order ID, and reason.
 2. The list contains exactly the record returned by the POST.
-3. The confirmation displays the exact reference from that submission's HTTP 201 response.",High,DD-7
+3. The confirmation displays the exact reference from that submission's HTTP 201 response.",High,AIE-1
 TC-02 — Accept a return on the 30th calendar day,"ORD-1002, bought on 2026-05-31 at 09:30 UTC, and a nonblank reason.","1. In Returns Desk, enter ORD-1002 and Item arrived damaged, then select Submit return.
 2. Read the status message.","1. The API responds HTTP 201 with a return reference.
-2. The form shows Return submitted: <reference> with the same reference.",High,DD-7
+2. The form shows Return submitted: <reference> with the same reference.",High,AIE-1
 TC-03 — Reject an order after the window without recording a return,"Fresh server; ORD-1003, bought on 2026-05-30 at 09:30 UTC, and a nonblank reason.","1. Submit the order and reason to POST /api/returns.
 2. Call GET /api/returns.","1. HTTP 422 with The return window is closed.
-2. The list is empty.",High,DD-7
+2. The list is empty.",High,AIE-1
 TC-04 — Reject an unknown order and tell the agent why,ORD-9999 does not exist; use a valid reason.,"1. Send the order and reason to POST /api/returns on a fresh server.
 2. Call GET /api/returns.
 3. Submit the same order and reason through the form.","1. HTTP 404 with Order not found.
 2. The list is empty.
-3. The status message says Order not found.",High,DD-7
+3. The status message says Order not found.",High,AIE-1
 TC-05 — Accept a pasted order ID with spaces and lowercase letters,"Fresh server; ord-1001 and Item arrived damaged, each padded with spaces.","1. Submit both padded values to POST /api/returns.
 2. Call GET /api/returns.","1. HTTP 201 with ORD-1001, the trimmed reason, and a reference.
-2. The server stored exactly the normalized record.",Medium,DD-7
+2. The server stored exactly the normalized record.",Medium,AIE-1
 TC-06 — Reject a reason containing only whitespace,"Fresh server; ORD-1001 and a reason consisting of a space, a tab, and a space.","1. Submit the order and whitespace-only reason to POST /api/returns.
 2. Call GET /api/returns.","1. HTTP 400 with Enter an order ID and a return reason.
-2. The list is empty.",Medium,DD-7
+2. The list is empty.",Medium,AIE-1
 TC-07 — Reject a late-night purchase on UTC calendar day 31,"ORD-1004, bought on 2026-05-30 at 23:45 UTC, and a nonblank reason.","1. Submit the order and reason through the form.
 2. Read the status message.","1. The POST responds HTTP 422.
-2. The form displays The return window is closed.",High,DD-7
+2. The form displays The return window is closed.",High,AIE-1

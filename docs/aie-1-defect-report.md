@@ -1,6 +1,6 @@
-# DD-7 defect report — eligible day-30 returns are rejected
+# AIE-1 defect report — eligible day-30 returns are rejected
 
-- **Story and case:** [DD-7](https://cog-gtm.atlassian.net/browse/DD-7), AC1/AC2, [TC-02](dd-7-test-plan.md#case-tc-02--accept-a-return-on-the-30th-calendar-day).
+- **Story and case:** [AIE-1](https://cog-gtm.atlassian.net/browse/AIE-1), AC1/AC2, [TC-02](aie-1-test-plan.md#case-tc-02--accept-a-return-on-the-30th-calendar-day).
 - **Severity:** Sev 3 in this demo-only environment. The equivalent product defect would be Sev 2: it blocks the core return flow on the last eligible day, with no workaround in Returns Desk.
 - **Reproduce:** Start the app with `npm run build && npm start`. In Returns Desk, enter order `ORD-1002`, bought May 31, 2026 at 09:30 UTC, and a reason such as `Item arrived damaged`. Submit on the app's fixed date of June 30, 2026 (calendar day 30).
 - **Expected:** `POST /api/returns` returns HTTP 201 and a reference. The form confirms the same reference.

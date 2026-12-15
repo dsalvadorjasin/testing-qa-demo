@@ -1,13 +1,13 @@
-# DD-7 — Returns Desk test plan
+# AIE-1 — Returns Desk test plan
 
 ## Plan
 
-- **Story:** [DD-7 — Let support agents submit returns within 30 days of purchase](https://cog-gtm.atlassian.net/browse/DD-7)
+- **Story:** [AIE-1 — Let support agents submit returns within 30 days of purchase](https://cog-gtm.atlassian.net/browse/AIE-1)
 - **Scope and risks:** Return eligibility, API responses and in-memory state, and the messages support agents see. Rejecting an eligible order on the last day prevents the agent from confirming the return while the customer is on the call. Authentication, long-term persistence, and visual styling are out of scope.
 - **Setup and data:** Use Node.js 24, `npm ci`, then `npm test`. The app uses the fixed demo time of 2026-06-30 at 15:00 UTC and the sample orders in `src/demo-data.ts`. Each API test starts a fresh server; Playwright starts its own server and uses a fresh browser context per test. Restarting the app clears its in-memory return list.
-- **Review:** The QA lead or engineer checks the expected results against DD-7 before approving the plan. Automate the highest-risk cases first: acceptance, the inclusive cutoff, and both rejection paths. Then cover the code-derived cases.
+- **Review:** The QA lead or engineer checks the expected results against AIE-1 before approving the plan. Automate the highest-risk cases first: acceptance, the inclusive cutoff, and both rejection paths. Then cover the code-derived cases.
 
-**Prompt 2 export:** [DD-7 Zephyr/qTest import CSV](dd-7-zephyr-qtest-import.csv). The file has one row per case, with numbered actions and matching expected results. Use the target project's CSV importer to map the headers to its fields. `Story Key` carries the Jira reference; creating and linking Jira issues is a separate step. No direct Zephyr or qTest connection is used.
+**Prompt 2 export:** [AIE-1 Zephyr/qTest import CSV](aie-1-zephyr-qtest-import.csv). The file has one row per case, with numbered actions and matching expected results. Use the target project's CSV importer to map the headers to its fields. `Story Key` carries the Jira reference; creating and linking Jira issues is a separate step. No direct Zephyr or qTest connection is used.
 
 ## Case: TC-01 — Accept a recent order and confirm the returned reference
 
@@ -40,7 +40,7 @@
 
 **Overall expected result:** The last eligible day is accepted, not treated as expired.
 
-**Evidence:** `npm run test:browser` — TC-02; see the [defect report](dd-7-defect-report.md).
+**Evidence:** `npm run test:browser` — TC-02; see the [defect report](aie-1-defect-report.md).
 
 ## Case: TC-03 — Reject an order after the window without recording a return
 
