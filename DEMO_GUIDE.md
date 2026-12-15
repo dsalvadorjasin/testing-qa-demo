@@ -5,7 +5,7 @@ Use one Returns Desk story to go from acceptance criteria to a reviewed test PR.
 ## Start with the story and repo
 
 - Create the story below in your own Jira project. [DD-7](https://cog-gtm.atlassian.net/browse/DD-7) is the presenter's example; you don't need access to it. Replace `DD-7` with your new story key wherever it appears in the prompts.
-- Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Use the same repo in Ask Devin and the Agent session and branch from `main`.
+- Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Select that repo in your Devin Agent session and branch from `main`.
 - Make sure Devin can read your story and create/link issues through the built-in Jira integration. Use a Jira project where you are allowed to create demo cases.
 - Check the [local setup](README.md#run-locally). The app uses synthetic orders and an in-memory store.
 
@@ -39,15 +39,15 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 ## Prompt 1: Plan the tests and find edge cases
 
-Open [Ask Devin](https://docs.devin.ai/work-with-devin/ask-devin) on the indexed repo. Ask Devin can inspect code and help you plan; use the Agent session when you need work executed. If your Ask Devin session cannot read Jira, paste the acceptance criteria alongside the prompt.
+Start a Devin Agent session on the indexed repo. The session reads the story through Devin's built-in Jira integration and inspects the code.
 
 ```text
-Read DD-7 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses?
+Read DD-7 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses? Stop for my approval before creating issues or writing tests.
 ```
 
 Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra case should identify the code that prompted it and why it matters. Mark which cases to automate, starting with stable and high-risk behavior.
 
-**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation. Edit or approve the cases before creating issues or writing tests. Launch a Devin Agent session directly from the approved plan. If starting a session directly instead, use Prompt 1 there and stop for approval before moving on.
+**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation. Ask for any changes, then approve the plan in the same Agent session before moving on to Prompt 2.
 
 ## Prompt 2: Capture approved cases in Jira and export a CSV
 
