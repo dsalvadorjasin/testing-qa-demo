@@ -5,8 +5,8 @@ Use one Returns Desk story to go from acceptance criteria to a reviewed test PR.
 ## Start with the story and repo
 
 - Create the story below in your own Jira project. [AIE-1](https://cog-gtm.atlassian.net/browse/AIE-1) in AI Enablement is the presenter's example; you don't need access to it. Replace `AIE-1` with your new story key wherever it appears in the prompts.
-- Connect and [index the demo repo](https://docs.devin.ai/onboard-devin/index-repo) or your fork. Select that repo in your Devin Agent session and branch from `main`.
-- Make sure Devin can read your story and create/link issues through the built-in Jira integration. Use a Jira project where you are allowed to create demo cases.
+- Connect the demo repo (or your fork) to Devin. Indexing the repo is optional.
+- Make sure Devin can read your story and create and link issues in Jira. Use a Jira project where you are allowed to create demo cases.
 - Check the [local setup](README.md#run-locally). The app uses synthetic orders and an in-memory store.
 
 ### Jira story to copy
@@ -39,7 +39,7 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 ## Prompt 1: Plan the tests and find edge cases
 
-Start a Devin Agent session on the indexed repo. The session reads the story through Devin's built-in Jira integration and inspects the code.
+Start a Devin Agent session on the demo repo or your fork. The session reads the Jira story and inspects the code.
 
 ```text
 Read AIE-1 and the code it touches. Draft a test plan and cases in our template, mapped to the acceptance criteria. What edge cases does the code suggest that the story misses? Stop for my approval before creating issues or writing tests.
@@ -52,7 +52,7 @@ Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra
 ## Prompt 2: Capture approved cases in Jira and export a CSV
 
 ```text
-Create one Jira issue per approved case with Devin's built-in Jira integration and link it to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1).
+Create one Jira issue per approved case and link it to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1).
 ```
 
 Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: the demo stops at the file export. If you import it later, map the columns to your edition's import template.
@@ -79,6 +79,6 @@ Open the PR in Devin Review. Check that the tests assert the agreed behavior and
 
 ## Finale: Start the same workflow from Jira
 
-Use Devin's built-in Jira integration to trigger an automation in your organization. Set its trigger to a deliberate action on the story, such as adding a dedicated QA demo label. Have the automation read the story and repo, prepare the plan, and ask for approval before creating linked cases through the same integration or writing tests.
+Set up a Devin automation in your organization that triggers from Jira when you take a deliberate action on the story, such as adding a dedicated QA demo label. Have the automation read the story and repo, prepare the plan, and ask for approval before creating linked Jira cases or writing tests.
 
 Trigger it on the same story and open the launched Devin session. After approving the plan, have the session reuse matching linked cases from the manual run rather than creating duplicates, automate the agreed cases, and report the suite results in a new PR. Close the loop by opening that PR in Devin Review. The trigger changes how the work starts, not who approves it or what counts as evidence.
