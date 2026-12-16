@@ -1,0 +1,37 @@
+runs-on: linux
+
+initialize:
+  - name: Install Node.js from .nvmrc
+    run: |
+      set -eo pipefail
+      export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+      if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+        mkdir -p "$NVM_DIR"
+        curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | PROFILE=/dev/null bash
+      fi
+      . "$NVM_DIR/nvm.sh" --no-use
+      nvm install
+
+maintenance:
+  - name: Install locked dependencies, provision Chromium, and build
+    run: |
+      set -e
+      . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use
+      nvm use
+      npm ci
+      npx playwright install --with-deps chromium
+      npm run build
+
+knowledge:
+  - name: Node.js setup
+    contents: |
+      From the repository root, run `. "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use && nvm use` if Node.js is not active.
+  - name: Build and lint
+    contents: |
+      Run `npm run build` to compile and type-check. There is no separate lint script.
+  - name: Run the QA suites
+    contents: |
+      After building, run `npm run test:unit`, `npm run test:api`, and `npm run test:browser` separately to collect results for all suites. Playwright starts its server on port 4174.
+  - name: Run the app locally
+    contents: |
+      Run `npm run build && npm start` and open http://127.0.0.1:4173. No external services or credentials are required for the demo app.
