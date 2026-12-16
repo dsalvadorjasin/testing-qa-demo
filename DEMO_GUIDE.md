@@ -33,9 +33,8 @@ Review these after writing your own plan if you want to avoid spoilers.
 
 | Result | Reference PR |
 | --- | --- |
-| Story API and Playwright tests, run evidence, and defect report | [AIE-1: API and Playwright tests for 30-day returns (catches day-30 defect)](https://github.com/dsalvadorjasin/testing-qa-demo/pull/3) |
-| Node and Playwright environment blueprint | [Add Devin blueprint for Node + Playwright pre-warmed VM](https://github.com/dsalvadorjasin/testing-qa-demo/pull/1) |
-| QA rules and skills | [Add AGENTS.md and Devin QA rules and skills](https://github.com/dsalvadorjasin/testing-qa-demo/pull/2) |
+| Story API and Playwright tests, run evidence, and defect report | [AIE-1: Add API and Playwright tests (TC-01–TC-11) and Zephyr/qTest CSV](https://github.com/dsalvadorjasin/testing-qa-demo/pull/6) |
+| QA rules, skills, and environment blueprint | [Codify Jira-story QA workflow as Devin rules, skills, and blueprint](https://github.com/dsalvadorjasin/testing-qa-demo/pull/8) |
 
 ## Prompt 1: Plan the tests and find edge cases
 
@@ -47,35 +46,45 @@ Read AIE-1 and the code it touches. Draft a test plan and cases in our template,
 
 Look for a plan, test cases, and an acceptance-criterion-to-case map. Each extra case should identify the code that prompted it and why it matters. Mark which cases to automate, starting with stable and high-risk behavior.
 
-**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation. Ask for any changes, then approve the plan in the same Agent session before moving on to Prompt 2.
+**Human Review 1 — approve the plan.** Check the expected results against the story rather than the implementation and ask for any changes. In the same Agent session, use Prompt 2 to approve the plan and request the Jira issues and CSV in one message. You can approve all proposed cases or a smaller subset (name the specific case IDs in Prompt 2 if you narrow the list).
 
-## Prompt 2: Capture approved cases in Jira and export a CSV
+## Prompt 2: Approve cases, create Jira issues, and export a CSV
+
+In the prompts below, replace `AIE` and `AIE-1` with your Jira project and story key.
 
 ```text
-Create one Jira issue per approved case and link it to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1).
+Approved, let's go with all the proposed test cases and leave any open questions out of scope for now. Create one Jira issue per approved case in AIE and link each to AIE-1. Also export those cases to a Zephyr/qTest import CSV with name, preconditions, steps, expected result, priority, and story key (AIE-1). Stop before writing any tests.
 ```
 
-Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: the demo stops at the file export. If you import it later, map the columns to your edition's import template.
+Check the linked Jira issues and their acceptance-criterion mapping. Open the CSV and check that it has the same approved cases and story key. No direct Zephyr or qTest connection is used: this step stops at the file export, before any tests are written. If you import it later, map the columns to your edition's import template.
 
 ## Prompt 3: Automate the approved cases
 
 ```text
-Automate the cases we marked for automation as API and Playwright tests. Follow the fixtures and naming under test/ and keep the case IDs traceable.
+Automate all the approved cases as API and Playwright tests. Follow the fixtures and naming under test/ and keep the case IDs traceable. Do not fix the app code or open a PR yet.
 ```
 
 Use the API for response and stored-state checks, and Playwright for what the support agent sees. Keep synthetic inputs repeatable and leave the baseline tests intact.
 
-## Prompt 4: Run the suite and report
+## Prompt 4: Run the suite, file defects in Jira, and open a PR
 
 ```text
-Run npm test. For any failure, show whether the test or the app is wrong. If it's a product bug, show the same test failing before and passing with a local fix. Restore the demo bug and open a PR with the tests, results, and defect report.
+Run the full unit, API, and Playwright suite and classify every failure as a test issue or a real product defect. For any product defect, file a linked Jira Bug in AIE tied to AIE-1 with repro steps, exact file and line, and expected versus actual results, and leave app code untouched. Open a PR with the tests, CSV, failure evidence, and link to the Jira Bug for human review.
 ```
 
-Record the command, counts, and expected versus actual result. For a product defect, include the linked case and criterion, reproduction steps, and the before-and-after output from the same regression test. Keep the temporary product fix out of the PR and say explicitly which failure is expected on the demo baseline; don't skip or weaken the test to get a green run.
+Record the command, result counts, and classification of each failure. Check that the Jira Bug is linked to the story and includes the affected case and criterion, reproduction steps, the exact file and line, and expected versus actual results. The PR should include the tests, CSV, failure evidence, and a link to the Jira Bug. Leave app code untouched and say which failure is expected on the demo baseline; don't skip or weaken the test to get a green run.
+
+## Prompt 5: Verify the returns flow in a real browser
+
+```text
+Now run the Returns Desk app locally on the VM and test it end to end in a real browser using the testing agent. Walk through the day-10 eligible return (ORD-1001), the day-30 boundary return (ORD-1002, capturing the bug), the day-31 expired return (ORD-1003), and an unknown order (ORD-9999). Attach the recording and key screenshots to the PR and the Jira Bug, and leave the app code untouched.
+```
+
+Playwright tests are repeatable checks for CI. This exploratory pass uses Devin's testing agent to show what the support agent sees in a real browser. Check that the chaptered walkthrough recording and key screenshots show the day-30 bug and are attached to both the PR and the Jira Bug. Leave app code untouched.
 
 ## Human Review 2: Review the PR
 
-Open the PR in Devin Review. Check that the tests assert the agreed behavior and that the report shows the suite actually ran. Follow up on review findings in the same Agent session; a human approves the PR, not Devin. Leave the exercise PR unmerged to preserve the baseline.
+Open the resulting PR in Devin Review and walk through the grouped diff and automated review analysis before merging. For the demo, leave the PR unmerged so `main` stays clean.
 
 ## Finale: Start the same workflow from Jira
 
